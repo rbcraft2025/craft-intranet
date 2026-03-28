@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Craft — Company Home</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:       #002855;
+  --blue:       #0070F0;
+  --lime:       #97E152;
+  --sky:        #46B1EF;
+  --gray:       #E3E3E3;
+  --white:      #FFFFFF;
+  --navy-5:     rgba(0,40,85,0.05);
+  --navy-8:     rgba(0,40,85,0.08);
+  --navy-12:    rgba(0,40,85,0.12);
+  --navy-20:    rgba(0,40,85,0.20);
+  --text:       #002855;
+  --text-2:     #3a5270;
+  --text-3:     #6b82a0;
+  --bg:         #F5F7FA;
+  --card:       #FFFFFF;
+  --radius:     12px;
+  --radius-sm:  8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* ── Fade-in on load ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade { animation: fadeUp 0.5s ease both; }
+.fade-1 { animation-delay: 0.05s; }
+.fade-2 { animation-delay: 0.12s; }
+.fade-3 { animation-delay: 0.2s; }
+.fade-4 { animation-delay: 0.28s; }
+.fade-5 { animation-delay: 0.36s; }
+
+/* ── Nav ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--navy);
+  border-bottom: 2.5px solid var(--lime);
+  padding: 0 32px;
+}
+.nav-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: -0.3px;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-logo-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--lime);
+  display: inline-block;
+}
+.nav-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover {
+  color: var(--white);
+  background: rgba(255,255,255,0.08);
+}
+
+/* ── Page layout ── */
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── Section spacing ── */
+section { margin-top: 56px; }
+section:first-child { margin-top: 0; }
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--navy-12);
+}
+
+/* ── Hero ── */
+.hero {
+  background: var(--navy);
+  border-radius: var(--radius);
+  padding: 52px 52px 48px;
+  margin-top: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(151,225,82,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: 30%;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(70,177,239,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 12px;
+  font-family: 'DM Sans', sans-serif;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 42px;
+  line-height: 1.15;
+  color: var(--white);
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+  max-width: 560px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--sky);
+}
+.hero-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.65);
+  max-width: 500px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: all 0.15s;
+  cursor: pointer;
+  border: none;
+}
+.btn-lime { background: var(--lime); color: var(--navy); }
+.btn-lime:hover { background: #a8f060; transform: translateY(-1px); }
+.btn-ghost { background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.2); }
+.btn-ghost:hover { background: rgba(255,255,255,0.18); }
+
+/* ── Welcome callout ── */
+.callout {
+  background: var(--white);
+  border: 1px solid var(--navy-12);
+  border-left: 4px solid var(--sky);
+  border-radius: var(--radius-sm);
+  padding: 18px 22px;
+  font-size: 15px;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+.callout strong { color: var(--text); }
+
+/* ── Quick links grid ── */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.quick-card {
+  background: var(--card);
+  border: 1px solid var(--navy-12);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  text-decoration: none;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.quick-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+  transform-origin: left;
+}
+.quick-card:hover {
+  border-color: rgba(0,112,240,0.3);
+  box-shadow: 0 4px 20px rgba(0,40,85,0.08);
+  transform: translateY(-2px);
+}
+.quick-card:hover::after { transform: scaleX(1); }
+.quick-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+.quick-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.quick-desc {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+.quick-arrow {
+  font-size: 16px;
+  color: var(--text-3);
+  margin-top: auto;
+  transition: color 0.15s, transform 0.15s;
+}
+.quick-card:hover .quick-arrow { color: var(--blue); transform: translateX(3px); }
+
+/* ── Priorities / OKRs ── */
+.priorities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.priority-card {
+  background: var(--card);
+  border: 1px solid var(--navy-12);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.priority-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+.tag-blue { background: rgba(0,112,240,0.1); color: var(--blue); }
+.tag-lime { background: rgba(151,225,82,0.2); color: #3a6e0f; }
+.tag-sky  { background: rgba(70,177,239,0.15); color: #0a5a84; }
+.tag-navy { background: rgba(0,40,85,0.08); color: var(--navy); }
+.priority-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.priority-desc {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+.priority-progress {
+  margin-top: 14px;
+  height: 4px;
+  background: var(--gray);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.priority-bar {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--lime);
+  transition: width 1s ease;
+}
+
+/* ── About Craft ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+@media (max-width: 680px) { .about-grid { grid-template-columns: 1fr; } }
+.about-card {
+  background: var(--card);
+  border: 1px solid var(--navy-12);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+}
+.about-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+.icon-navy { background: rgba(0,40,85,0.08); }
+.icon-blue { background: rgba(0,112,240,0.1); }
+.icon-lime { background: rgba(151,225,82,0.2); }
+.about-heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 8px;
+}
+.about-text {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+/* ── How we work ── */
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.how-card {
+  background: var(--card);
+  border: 1px solid var(--navy-12);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  text-decoration: none;
+  color: var(--text);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.how-card:hover {
+  border-color: rgba(0,112,240,0.3);
+  box-shadow: 0 2px 12px rgba(0,40,85,0.07);
+}
+.how-emoji { font-size: 20px; line-height: 1; flex-shrink: 0; margin-top: 1px; }
+.how-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.how-desc  { font-size: 12px; color: var(--text-3); line-height: 1.5; }
+
+/* ── Resources ── */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+.resource-card {
+  background: var(--card);
+  border: 1px solid var(--navy-12);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  text-decoration: none;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.resource-card:hover {
+  border-color: rgba(0,112,240,0.3);
+  box-shadow: 0 2px 12px rgba(0,40,85,0.07);
+  transform: translateY(-1px);
+}
+.resource-icon {
+  width: 38px; height: 38px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  background: var(--navy-5);
+}
+.resource-title { font-size: 13px; font-weight: 600; }
+.resource-desc  { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+.resource-link  {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--blue);
+  font-weight: 500;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.resource-card:hover .resource-link { opacity: 1; }
+
+/* ── New here banner ── */
+.new-here {
+  background: linear-gradient(135deg, var(--navy) 0%, #003d7a 100%);
+  border-radius: var(--radius);
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.new-here-text h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.new-here-text p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+  max-width: 420px;
+}
+.new-here-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.btn-sky { background: var(--sky); color: var(--navy); font-weight: 600; }
+.btn-sky:hover { background: #5ec0f5; transform: translateY(-1px); }
+
+/* ── Org chart link ── */
+.org-link-card {
+  background: var(--card);
+  border: 1px solid var(--navy-12);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.org-link-card:hover {
+  border-color: rgba(0,112,240,0.3);
+  box-shadow: 0 2px 12px rgba(0,40,85,0.07);
+}
+.org-avatar-stack {
+  display: flex;
+  flex-shrink: 0;
+}
+.org-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600;
+  color: var(--white);
+  margin-left: -8px;
+}
+.org-avatar:first-child { margin-left: 0; }
+.av1 { background: var(--navy); }
+.av2 { background: var(--blue); }
+.av3 { background: var(--sky); }
+.av4 { background: #7B52AB; }
+.org-link-text strong { font-size: 14px; font-weight: 600; display: block; margin-bottom: 2px; }
+.org-link-text span { font-size: 12px; color: var(--text-3); }
+.org-link-arrow { margin-left: auto; color: var(--blue); font-size: 18px; }
+
+/* ── Footer ── */
+footer {
+  background: var(--navy);
+  margin-top: 64px;
+  padding: 24px 32px;
+  text-align: center;
+}
+.footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 16px;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.footer-logo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+.footer-text { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .hero { padding: 36px 28px 32px; }
+  .hero h1 { font-size: 30px; }
+  nav { padding: 0 16px; }
+  .nav-links { display: none; }
+  .page { padding: 0 16px 60px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .new-here { flex-direction: column; }
+  .new-here-actions { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><span class="nav-logo-dot"></span>Craft</a>
+    <ul class="nav-links">
+      <li><a href="#quick-links">Quick Links</a></li>
+      <li><a href="#priorities">Priorities</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#how-we-work">How We Work</a></li>
+      <li><a href="#resources">Resources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- Hero -->
+  <section>
+    <div class="hero fade fade-1">
+      <div class="hero-eyebrow">Company Home · 2026</div>
+      <h1>Welcome to <em>Craft</em></h1>
+      <p class="hero-sub">Your starting point for how we work, where to find things, and what's happening at Craft. Everything in one place.</p>
+      <div class="hero-actions">
+        <a href="#quick-links" class="btn btn-lime">↓ Jump to Quick Links</a>
+        <a href="#new-here" class="btn btn-ghost">New here? Start here →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Welcome callout -->
+  <section>
+    <div class="callout fade fade-2">
+      👋 <strong>What is this page?</strong> This is your central hub for everything at Craft — how we work, where to go, and what we're focused on. Bookmark it, share it, and use it daily. If something's missing or outdated, flag it in <strong>#notion-feedback</strong>.
+    </div>
+  </section>
+
+  <!-- Quick Links -->
+  <section id="quick-links">
+    <div class="section-label fade">🧭 Quick Links</div>
+    <div class="quick-grid">
+      <a href="#" class="quick-card fade fade-1">
+        <div class="quick-icon">👥</div>
+        <div class="quick-title">Teams</div>
+        <div class="quick-desc">Find team pages and ownership across the org</div>
+        <div class="quick-arrow">→</div>
+      </a>
+      <a href="#" class="quick-card fade fade-2">
+        <div class="quick-icon">🛠</div>
+        <div class="quick-title">Tools</div>
+        <div class="quick-desc">Where we do our work — apps, access, and setup</div>
+        <div class="quick-arrow">→</div>
+      </a>
+      <a href="#" class="quick-card fade fade-3">
+        <div class="quick-icon">🎯</div>
+        <div class="quick-title">Goals / OKRs</div>
+        <div class="quick-desc">What we're focused on this quarter</div>
+        <div class="quick-arrow">→</div>
+      </a>
+      <a href="#" class="quick-card fade fade-4">
+        <div class="quick-icon">📖</div>
+        <div class="quick-title">How We Work</div>
+        <div class="quick-desc">Processes, expectations, and working norms</div>
+        <div class="quick-arrow">→</div>
+      </a>
+      <a href="#" class="quick-card fade fade-5">
+        <div class="quick-icon">🎨</div>
+        <div class="quick-title">Brand & Resources</div>
+        <div class="quick-desc">Templates, assets, and shared docs</div>
+        <div class="quick-arrow">→</div>
+      </a>
+      <a href="#org-chart" class="quick-card fade fade-5">
+        <div class="quick-icon">🏢</div>
+        <div class="quick-title">Org Chart</div>
+        <div class="quick-desc">Browse the full team hierarchy</div>
+        <div class="quick-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Priorities / OKRs -->
+  <section id="priorities">
+    <div class="section-label fade">🎯 Company Priorities</div>
+    <div class="priorities-grid">
+      <div class="priority-card fade fade-1">
+        <span class="priority-tag tag-blue">Product & Tech</span>
+        <div class="priority-title">Launch next-gen apprenticeship platform</div>
+        <div class="priority-desc">Deliver a seamless learner experience with improved tracking and employer integrations.</div>
+        <div class="priority-progress"><div class="priority-bar" style="width:65%"></div></div>
+      </div>
+      <div class="priority-card fade fade-2">
+        <span class="priority-tag tag-lime">Growth</span>
+        <div class="priority-title">Expand IHE partnerships to 50 institutions</div>
+        <div class="priority-desc">Grow our higher-ed footprint through strategic technical sales and partnership development.</div>
+        <div class="priority-progress"><div class="priority-bar" style="width:40%"></div></div>
+      </div>
+      <div class="priority-card fade fade-3">
+        <span class="priority-tag tag-sky">Craft Intelligence</span>
+        <div class="priority-title">Publish inaugural workforce research report</div>
+        <div class="priority-desc">Surface insights from our data to establish Craft as a thought leader in workforce development.</div>
+        <div class="priority-progress"><div class="priority-bar" style="width:80%"></div></div>
+      </div>
+      <div class="priority-card fade fade-4">
+        <span class="priority-tag tag-navy">Operations</span>
+        <div class="priority-title">Streamline onboarding to &lt;7 days</div>
+        <div class="priority-desc">Build a repeatable, documented onboarding process so new hires ramp faster and more confidently.</div>
+        <div class="priority-progress"><div class="priority-bar" style="width:30%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Org chart link -->
+  <section id="org-chart">
+    <div class="section-label fade">👥 Team Directory</div>
+    <a href="YOUR_NETLIFY_URL_HERE" target="_blank" class="org-link-card fade">
+      <div class="org-avatar-stack">
+        <div class="org-avatar av1">MD</div>
+        <div class="org-avatar av2">AD</div>
+        <div class="org-avatar av3">PM</div>
+        <div class="org-avatar av4">JJ</div>
+      </div>
+      <div class="org-link-text">
+        <strong>Browse the Org Chart</strong>
+        <span>66 people · searchable by name, title, and department</span>
+      </div>
+      <div class="org-link-arrow">↗</div>
+    </a>
+  </section>
+
+  <!-- About Craft -->
+  <section id="about">
+    <div class="section-label fade">🏢 About Craft</div>
+    <div class="about-grid">
+      <div class="about-card fade fade-1">
+        <div class="about-icon icon-navy">🧭</div>
+        <div class="about-heading">Mission</div>
+        <div class="about-text">Add your mission statement here — why Craft exists and what you're working toward every day.</div>
+      </div>
+      <div class="about-card fade fade-2">
+        <div class="about-icon icon-blue">🔭</div>
+        <div class="about-heading">Vision</div>
+        <div class="about-text">Add your long-term vision here — the future state Craft is building toward for learners and employers.</div>
+      </div>
+      <div class="about-card fade fade-3">
+        <div class="about-icon icon-lime">⚡</div>
+        <div class="about-heading">Strategy</div>
+        <div class="about-text">Add your core strategic approach here — how Craft plans to achieve its mission in the market.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section id="how-we-work">
+    <div class="section-label fade">🧩 How We Work</div>
+    <div class="how-grid">
+      <a href="#" class="how-card fade fade-1">
+        <div class="how-emoji">💬</div>
+        <div>
+          <div class="how-title">How we use Slack</div>
+          <div class="how-desc">Channel structure, norms, and etiquette</div>
+        </div>
+      </a>
+      <a href="#" class="how-card fade fade-2">
+        <div class="how-emoji">🗂</div>
+        <div>
+          <div class="how-title">How we use Notion</div>
+          <div class="how-desc">Structure, ownership, and keeping docs current</div>
+        </div>
+      </a>
+      <a href="#" class="how-card fade fade-3">
+        <div class="how-emoji">🐞</div>
+        <div>
+          <div class="how-title">Reporting bugs</div>
+          <div class="how-desc">How to flag issues and who to loop in</div>
+        </div>
+      </a>
+      <a href="#" class="how-card fade fade-4">
+        <div class="how-emoji">📁</div>
+        <div>
+          <div class="how-title">File naming</div>
+          <div class="how-desc">Conventions for naming and organizing files</div>
+        </div>
+      </a>
+      <a href="#" class="how-card fade fade-5">
+        <div class="how-emoji">📆</div>
+        <div>
+          <div class="how-title">PTO + calendars</div>
+          <div class="how-desc">How to request time off and stay in sync</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section id="resources">
+    <div class="section-label fade">📚 Resources</div>
+    <div class="resources-grid">
+      <a href="#" class="resource-card fade fade-1">
+        <div class="resource-icon">🎨</div>
+        <div>
+          <div class="resource-title">Brand Guidelines</div>
+          <div class="resource-desc">Colors, fonts, logos, and usage rules</div>
+        </div>
+        <span class="resource-link">Open ↗</span>
+      </a>
+      <a href="#" class="resource-card fade fade-2">
+        <div class="resource-icon">📄</div>
+        <div>
+          <div class="resource-title">Company Templates</div>
+          <div class="resource-desc">Decks, docs, and standard formats</div>
+        </div>
+        <span class="resource-link">Open ↗</span>
+      </a>
+      <a href="#" class="resource-card fade fade-3">
+        <div class="resource-icon">📢</div>
+        <div>
+          <div class="resource-title">Communication Docs</div>
+          <div class="resource-desc">Messaging frameworks and tone of voice</div>
+        </div>
+        <span class="resource-link">Open ↗</span>
+      </a>
+      <a href="#" class="resource-card fade fade-4">
+        <div class="resource-icon">📎</div>
+        <div>
+          <div class="resource-title">Reference Materials</div>
+          <div class="resource-desc">Policies, legal, and key documents</div>
+        </div>
+        <span class="resource-link">Open ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- New here -->
+  <section id="new-here">
+    <div class="new-here fade">
+      <div class="new-here-text">
+        <h3>👀 New here?</h3>
+        <p>Not sure where to start? Head to the onboarding library or use the search bar at the top of Notion to find what you need. Everything is linked — don't duplicate, just link.</p>
+      </div>
+      <div class="new-here-actions">
+        <a href="#" class="btn btn-sky">Start with Library →</a>
+        <a href="#quick-links" class="btn btn-ghost">Browse Quick Links</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="footer-logo-dot"></span>Craft Education</div>
+    <div class="footer-text">Company Home · 2026 · Update this page in Notion</div>
+  </div>
+</footer>
+
+</body>
+</html>
